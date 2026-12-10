@@ -1,11 +1,11 @@
 [project]
 name = "pokeapi-backend-ebac"
 version = "0.1.0"
-description = ""
+description = "API de gerenciamento de Pokémon integrada à PokéAPI oficial."
 authors = [
-    {name = "João",email = "joaovdasilva.dev@gmail.com"}
+    {name = "Joao", email = "joaovdasilva.dev@gmail.com"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14,<4.0"
 dependencies = [
     "fastapi (>=0.166.0,<0.167.0)",
     "uvicorn[standard] (>=0.56.0,<0.57.0)",
@@ -15,10 +15,12 @@ dependencies = [
     "pydantic-settings (>=2.16.4,<3.0.0)"
 ]
 
-
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
 
 [dependency-groups]
 dev = [
@@ -27,3 +29,18 @@ dev = [
     "respx (>=0.23.1,<0.24.0)",
     "ruff (>=0.17.6,<0.18.0)"
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
