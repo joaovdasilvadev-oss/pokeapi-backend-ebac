@@ -1,0 +1,44 @@
+name: CI - PokéAPI Backend EBAC
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testes e qualidade do código
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: sqlite:///./ci.db
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Instalar Poetry
+        run: pip install poetry==2.5.2
+
+      - name: Instalar dependências
+        run: poetry install --with dev --no-root --no-interaction
+
+      - name: Verificar qualidade do código
+        run: poetry run ruff check .
+
+      - name: Verificar formatação
+        run: poetry run ruff format --check .
+
+      - name: Executar testes automatizados
+        run: poetry run pytest --cov=app --cov-report=term-missing
