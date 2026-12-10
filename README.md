@@ -4,6 +4,14 @@ API REST desenvolvida com Python e FastAPI para gerenciamento de Pokémon, integ
 
 O projeto foi desenvolvido como atividade final do curso Back-End Python da EBAC.
 
+## 🚀 API publicada
+
+A aplicação está hospedada na plataforma Render e utiliza PostgreSQL na nuvem através do Neon.
+
+- **API online:** https://pokeapi-backend-ebac.onrender.com
+- **Documentação Swagger:** https://pokeapi-backend-ebac.onrender.com/docs
+- **Verificação de saúde:** https://pokeapi-backend-ebac.onrender.com/health
+
 ## Tecnologias utilizadas
 
 - Python 3.14
@@ -17,6 +25,8 @@ O projeto foi desenvolvido como atividade final do curso Back-End Python da EBAC
 - Ruff
 - GitHub Actions
 - Poetry
+- Render
+- Neon
 
 ## Funcionalidades
 
@@ -106,7 +116,7 @@ docker compose up -d --build
 
 O Docker Compose inicia a aplicação FastAPI e o banco de dados PostgreSQL.
 
-### 5. Acessar a API
+### 5. Acessar a API localmente
 
 Aplicação:
 
@@ -145,7 +155,7 @@ Requisição:
 POST /pokemons/import/25
 ```
 
-Importa o Pokémon de ID 25 (Pikachu) da PokéAPI oficial e armazena seus dados no banco local.
+Importa o Pokémon de ID 25 (Pikachu) da PokéAPI oficial e armazena seus dados no banco de dados.
 
 ### Exemplo de paginação
 
@@ -205,6 +215,18 @@ O projeto utiliza GitHub Actions para executar automaticamente:
 - Relatório de cobertura.
 
 O workflow é acionado em pushes e pull requests direcionados à branch `main`.
+
+## Deploy
+
+A aplicação está publicada no Render, com banco de dados PostgreSQL hospedado no Neon.
+
+O deploy está associado ao repositório GitHub.
+
+**Links:**
+
+- API: https://pokeapi-backend-ebac.onrender.com
+- Swagger: https://pokeapi-backend-ebac.onrender.com/docs
+- Health Check: https://pokeapi-backend-ebac.onrender.com/health
 
 ## API externa
 
