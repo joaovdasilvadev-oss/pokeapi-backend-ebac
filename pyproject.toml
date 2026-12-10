@@ -1,0 +1,29 @@
+[project]
+name = "pokeapi-backend-ebac"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "João",email = "joaovdasilva.dev@gmail.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.166.0,<0.167.0)",
+    "uvicorn[standard] (>=0.56.0,<0.57.0)",
+    "sqlalchemy (>=2.1.10,<3.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)",
+    "httpx (>=0.29.0,<0.30.0)",
+    "pydantic-settings (>=2.16.4,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "respx (>=0.23.1,<0.24.0)",
+    "ruff (>=0.17.6,<0.18.0)"
+]
